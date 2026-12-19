@@ -35,3 +35,10 @@ model Cita {
   servicioId      Int
   servicio        Servicio   @relation(fields: [servicioId], references: [id])
 }
+
+model Usuario {
+  id         Int    @id @default(autoincrement())
+  nombre     String
+  correo     String @unique
+  contrasena String
+}

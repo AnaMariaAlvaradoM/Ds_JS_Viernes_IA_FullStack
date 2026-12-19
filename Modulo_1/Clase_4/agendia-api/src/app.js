@@ -3,6 +3,8 @@ import cors from 'cors';
 import serviciosRouter from './routes/servicios.routes.js';
 import citasRouter from './routes/citas.routes.js';
 import iaRouter from './routes/ia.routes.js';
+import authRouter from './routes/auth.routes.js';
+import { requiereSesion } from './middlewares/sesion.middleware.js';
 import { manejarErrores } from './middlewares/errores.middleware.js';
 
 const app = express();
@@ -16,7 +18,8 @@ app.get('/api/salud', (req, res) => {
 });
 
 app.use('/api/servicios', serviciosRouter);
-app.use('/api/citas', citasRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/citas', requiereSesion, citasRouter);
 app.use('/api/ia', iaRouter);
 
 app.use(manejarErrores);
